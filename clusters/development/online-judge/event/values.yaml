@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/tloi-dalat/online-judge-event
-  tag: main-c423f71
+  tag: main-d71d924
 replicaCount: 1
 strategy: { type: Recreate }
 ports:
