@@ -43,6 +43,7 @@ grafana:
     datasources:
       resource: configmap
       initDatasources: true
+      watchMethod: LIST
       skipReload: true
   networkPolicy:
     enabled: true
