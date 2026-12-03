@@ -1,0 +1,77 @@
+fullnameOverride: monitoring
+
+grafana:
+  enabled: false
+
+kubeEtcd:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+
+defaultRules:
+  rules:
+    etcd: false
+    kubeControllerManager: false
+    kubeSchedulerAlerting: false
+    kubeSchedulerRecording: false
+    kubeProxy: false
+  disabled:
+    KubeCPUOvercommit: true
+    KubeMemoryOvercommit: true
+    NodeMemoryHighUtilization: true
+
+kube-state-metrics:
+  fullnameOverride: kube-state-metrics
+
+prometheus-node-exporter:
+  fullnameOverride: node-exporter
+
+prometheusOperator:
+  admissionWebhooks:
+    enabled: false
+  tls:
+    enabled: false
+  resources:
+    requests: { cpu: 20m, memory: 64Mi }
+    limits: { memory: 256Mi }
+
+prometheus:
+  prometheusSpec:
+    retention: 7d
+    retentionSize: 5GB
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    externalUrl: https://monitor.tloi.shop
+    externalLabels:
+      cluster: development
+    resources:
+      requests: { cpu: 50m, memory: 384Mi }
+      limits: { memory: 1536Mi }
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: local-static
+          volumeName: monitoring-prometheus
+          accessModes: [ReadWriteOnce]
+          resources:
+            requests:
+              storage: 6Gi
+
+alertmanager:
+  alertmanagerSpec:
+    externalUrl: https://alert.tloi.shop
+    alertmanagerConfiguration:
+      name: discord
+      global:
+        resolveTimeout: 5m
+      templates:
+        - configMap: { name: notification-template, key: notification.tmpl }
+        - secret: { name: notification-prefix, key: prefix.tmpl }
+    resources:
+      requests: { cpu: 10m, memory: 32Mi }
+      limits: { memory: 128Mi }

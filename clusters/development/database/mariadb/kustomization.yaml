@@ -5,6 +5,7 @@ resources:
   - secret.yaml
   - storage.yaml
   - mariadb.yaml
+  - alerts.yaml
   - online-judge.yaml
   - atlas.yaml
   - developer.yaml
