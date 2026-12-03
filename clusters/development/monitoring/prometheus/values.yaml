@@ -50,7 +50,7 @@ prometheus:
     externalLabels:
       cluster: development
     resources:
-      requests: { cpu: 50m, memory: 384Mi }
+      requests: { cpu: 50m, memory: 256Mi }
       limits: { memory: 1536Mi }
     storageSpec:
       volumeClaimTemplate:
