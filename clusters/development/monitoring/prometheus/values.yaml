@@ -1,7 +1,58 @@
 fullnameOverride: monitoring
 
 grafana:
-  enabled: false
+  enabled: true
+  fullnameOverride: grafana
+  defaultDashboardsTimezone: browser
+  testFramework:
+    enabled: false
+  serviceMonitor:
+    enabled: false
+  rbac:
+    namespaced: true
+  env:
+    GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
+  grafana.ini:
+    server:
+      domain: grafana.tloi.shop
+      root_url: https://grafana.tloi.shop
+    auth:
+      disable_login_form: true
+      disable_signout_menu: true
+    auth.basic:
+      enabled: false
+    auth.anonymous:
+      enabled: true
+      org_role: Editor
+    users:
+      allow_sign_up: false
+    unified_alerting:
+      enabled: false
+    analytics:
+      reporting_enabled: false
+      check_for_updates: false
+      check_for_plugin_updates: false
+  sidecar:
+    resources:
+      requests: { cpu: 5m, memory: 64Mi }
+      limits: { memory: 128Mi }
+    dashboards:
+      searchNamespace: monitoring
+      resource: configmap
+      skipReload: true
+    datasources:
+      resource: configmap
+      initDatasources: true
+      skipReload: true
+  networkPolicy:
+    enabled: true
+    allowExternal: false
+    explicitNamespacesSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: cloudflared
+  resources:
+    requests: { cpu: 10m, memory: 128Mi }
+    limits: { memory: 512Mi }
 
 kubeEtcd:
   enabled: false
