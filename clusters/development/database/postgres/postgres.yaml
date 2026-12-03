@@ -14,7 +14,7 @@ spec:
   postgresql:
     parameters:
       max_connections: "100"
-      shared_buffers: 256MB
+      shared_buffers: 128MB
       hot_standby_feedback: "on"
   managed:
     services:
