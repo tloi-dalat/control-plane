@@ -43,3 +43,5 @@ spec:
   resources:
     requests: { cpu: 100m, memory: 768Mi }
     limits: { memory: 1536Mi }
+  metrics:
+    enabled: true
