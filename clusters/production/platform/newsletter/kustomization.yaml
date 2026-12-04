@@ -13,7 +13,9 @@ helmCharts:
     releaseName: newsletter
     valuesFile: values.yaml
 patches:
-  - target: { group: apps, kind: Deployment|StatefulSet }
+  - target:
+      group: apps
+      kind: Deployment|StatefulSet
     patch: |-
       apiVersion: apps/v1
       kind: Deployment
@@ -21,7 +23,9 @@ patches:
         name: any
         annotations:
           secrets.infisical.com/auto-reload: "true"
-  - target: { group: apps, kind: Deployment }
+  - target:
+      group: apps
+      kind: Deployment
     patch: |-
       apiVersion: apps/v1
       kind: Deployment
@@ -32,4 +36,5 @@ patches:
           spec:
             hostAliases:
               - ip: 10.42.0.1
-                hostnames: [mail.tloi.vn]
+                hostnames:
+                  - mail.tloi.vn

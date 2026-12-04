@@ -14,20 +14,40 @@ env:
   WEB_WORKER_NUM: "4"
   TASK_WORKER_NUM: "2"
 envFrom:
-  - secretRef: { name: url-shortener-env }
+  - secretRef:
+      name: url-shortener-env
 ports:
-  - { name: http, containerPort: 8080 }
+  - name: http
+    containerPort: 8080
 probes:
-  readiness: { httpGet: { path: /rest/health, port: http }, periodSeconds: 10 }
-  liveness: { httpGet: { path: /rest/health, port: http }, periodSeconds: 20, failureThreshold: 6, initialDelaySeconds: 30 }
+  readiness:
+    httpGet:
+      path: /rest/health
+      port: http
+    periodSeconds: 10
+  liveness:
+    httpGet:
+      path: /rest/health
+      port: http
+    periodSeconds: 20
+    failureThreshold: 6
+    initialDelaySeconds: 30
 resources:
-  requests: { cpu: 50m, memory: 256Mi }
-  limits: { cpu: 500m, memory: 1Gi }
+  requests:
+    cpu: 50m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 1Gi
 networkPolicy:
   enabled: true
-  policyTypes: [Ingress]
+  policyTypes:
+    - Ingress
   ingress:
     - from:
-        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: cloudflared } }
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: cloudflared
       ports:
-        - { port: 8080, protocol: TCP }
+        - port: 8080
+          protocol: TCP

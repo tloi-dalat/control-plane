@@ -13,7 +13,9 @@ helmCharts:
     releaseName: browser
     valuesFile: values.yaml
 patches:
-  - target: { group: apps, kind: Deployment }
+  - target:
+      group: apps
+      kind: Deployment
     patch: |-
       apiVersion: apps/v1
       kind: Deployment

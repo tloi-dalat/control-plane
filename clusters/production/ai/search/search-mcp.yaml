@@ -14,35 +14,69 @@ env:
   SEARXNG_MAX_RESULTS: "5"
   SEARXNG_MAX_RESULT_CHARS: "300"
   MCP_HTTP_AUTH_TOKEN:
-    valueFrom: { secretKeyRef: { name: search-env, key: MCP_HTTP_AUTH_TOKEN } }
+    valueFrom:
+      secretKeyRef:
+        name: search-env
+        key: MCP_HTTP_AUTH_TOKEN
 ports:
-  - { name: http, containerPort: 3000 }
+  - name: http
+    containerPort: 3000
 probes:
-  readiness: { tcpSocket: { port: http }, periodSeconds: 10 }
-  liveness: { tcpSocket: { port: http }, periodSeconds: 20, failureThreshold: 6 }
+  readiness:
+    tcpSocket:
+      port: http
+    periodSeconds: 10
+  liveness:
+    tcpSocket:
+      port: http
+    periodSeconds: 20
+    failureThreshold: 6
 resources:
-  requests: { cpu: 20m, memory: 64Mi }
-  limits: { cpu: 500m, memory: 512Mi }
+  requests:
+    cpu: 20m
+    memory: 64Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
 networkPolicy:
   enabled: true
-  policyTypes: [Ingress, Egress]
+  policyTypes:
+    - Ingress
+    - Egress
   ingress:
     - from:
-        - podSelector: { matchLabels: { app.kubernetes.io/name: gateway } }
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: gateway
       ports:
-        - { port: 3000, protocol: TCP }
+        - port: 3000
+          protocol: TCP
   egress:
     - to:
-        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: kube-system } }
-          podSelector: { matchLabels: { k8s-app: kube-dns } }
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
       ports:
-        - { port: 53, protocol: UDP }
-        - { port: 53, protocol: TCP }
+        - port: 53
+          protocol: UDP
+        - port: 53
+          protocol: TCP
     - to:
-        - podSelector: { matchLabels: { app.kubernetes.io/name: search } }
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: search
       ports:
-        - { port: 8080, protocol: TCP }
+        - port: 8080
+          protocol: TCP
     - to:
         - ipBlock:
             cidr: 0.0.0.0/0
-            except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16, 100.64.0.0/10]
+            except:
+              - 10.0.0.0/8
+              - 172.16.0.0/12
+              - 192.168.0.0/16
+              - 169.254.0.0/16
+              - 100.64.0.0/10

@@ -10,13 +10,16 @@ mcp_servers:
     transport: http
     auth_type: bearer_token
     auth_value: os.environ/SEARCH_MCP_TOKEN
-    allowed_tools: [searxng_web_search, web_url_read]
+    allowed_tools:
+      - searxng_web_search
+      - web_url_read
   browser:
     url: http://browser-mcp.ai.svc.cluster.local:11235/mcp/sse
     transport: sse
     auth_type: bearer_token
     auth_value: os.environ/BROWSER_MCP_TOKEN
-    allowed_tools: [md]
+    allowed_tools:
+      - md
   sandbox:
     url: http://sandbox-mcp.ai.svc.cluster.local:4040/mcp
     transport: http
@@ -24,7 +27,10 @@ mcp_servers:
     auth_value: os.environ/SANDBOX_MCP_TOKEN
     static_headers:
       Host: localhost:4040
-    allowed_tools: [use_notebook, execute_code, list_files]
+    allowed_tools:
+      - use_notebook
+      - execute_code
+      - list_files
 
 litellm_settings:
   drop_params: true

@@ -18,7 +18,9 @@ helmCharts:
     releaseName: url-shortener-admin
     valuesFile: url-shortener-admin.yaml
 patches:
-  - target: { group: apps, kind: Deployment|StatefulSet }
+  - target:
+      group: apps
+      kind: Deployment|StatefulSet
     patch: |-
       apiVersion: apps/v1
       kind: Deployment

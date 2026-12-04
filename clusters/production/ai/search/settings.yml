@@ -7,4 +7,6 @@ server:
 
 search:
   safe_search: 0
-  formats: [html, json]
+  formats:
+    - html
+    - json

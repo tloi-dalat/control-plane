@@ -8,4 +8,6 @@ spec:
     app.kubernetes.io/name: browser
     app.kubernetes.io/instance: browser
   ports:
-    - { name: http, port: 11235, targetPort: 11235 }
+    - name: http
+      port: 11235
+      targetPort: 11235

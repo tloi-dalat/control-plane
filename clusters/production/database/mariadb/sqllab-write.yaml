@@ -4,9 +4,12 @@ metadata:
   name: sqllab-write
 spec:
   name: sqllab_write
-  mariaDbRef: { name: mariadb }
+  mariaDbRef:
+    name: mariadb
   host: "10.42.%"
-  passwordSecretKeyRef: { name: mariadb-env, key: SQLLAB_WRITE_PASSWORD }
+  passwordSecretKeyRef:
+    name: mariadb-env
+    key: SQLLAB_WRITE_PASSWORD
   maxUserConnections: 10
   cleanupPolicy: Skip
 ---
@@ -15,10 +18,17 @@ kind: Grant
 metadata:
   name: sqllab-write-online-judge
 spec:
-  mariaDbRef: { name: mariadb }
+  mariaDbRef:
+    name: mariadb
   username: sqllab_write
   host: "10.42.%"
   database: online_judge
   table: "*"
-  privileges: [SELECT, INSERT, UPDATE, DELETE, SHOW VIEW, LOCK TABLES]
+  privileges:
+    - SELECT
+    - INSERT
+    - UPDATE
+    - DELETE
+    - SHOW VIEW
+    - LOCK TABLES
   cleanupPolicy: Skip

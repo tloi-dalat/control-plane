@@ -2,7 +2,8 @@ url: https://send.tloi.vn
 image:
   repository: listmonk/listmonk
   tag: v6.2.0
-strategy: { type: Recreate }
+strategy:
+  type: Recreate
 command:
   - sh
   - -c
@@ -16,29 +17,49 @@ env:
   LISTMONK_db__ssl_mode: disable
   LISTMONK_ADMIN_USER: admin
 envFrom:
-  - secretRef: { name: newsletter-env }
+  - secretRef:
+      name: newsletter-env
 ports:
-  - { name: http, containerPort: 9000 }
+  - name: http
+    containerPort: 9000
 probes:
-  readiness: { tcpSocket: { port: http }, periodSeconds: 10 }
-  liveness: { tcpSocket: { port: http }, periodSeconds: 20, failureThreshold: 6, initialDelaySeconds: 30 }
+  readiness:
+    tcpSocket:
+      port: http
+    periodSeconds: 10
+  liveness:
+    tcpSocket:
+      port: http
+    periodSeconds: 20
+    failureThreshold: 6
+    initialDelaySeconds: 30
 podSecurityContext:
   runAsUser: 1001
   runAsGroup: 1001
   runAsNonRoot: true
 resources:
-  requests: { cpu: 20m, memory: 64Mi }
-  limits: { cpu: 500m, memory: 512Mi }
+  requests:
+    cpu: 20m
+    memory: 64Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
 volumes:
   - name: uploads
-    persistentVolumeClaim: { claimName: newsletter }
+    persistentVolumeClaim:
+      claimName: newsletter
 volumeMounts:
-  - { name: uploads, mountPath: /listmonk/uploads }
+  - name: uploads
+    mountPath: /listmonk/uploads
 networkPolicy:
   enabled: true
-  policyTypes: [Ingress]
+  policyTypes:
+    - Ingress
   ingress:
     - from:
-        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: cloudflared } }
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: cloudflared
       ports:
-        - { port: 9000, protocol: TCP }
+        - port: 9000
+          protocol: TCP

@@ -4,15 +4,22 @@ metadata:
   name: daily
 spec:
   backend:
-    repoPasswordSecretRef: { name: backup-env, key: RESTIC_PASSWORD }
+    repoPasswordSecretRef:
+      name: backup-env
+      key: RESTIC_PASSWORD
     s3:
       endpoint: https://b37d33cb5c5af85be799f85e0950c6fe.r2.cloudflarestorage.com
       bucket: tloi-backups/production/data
-      accessKeyIDSecretRef: { name: backup-env, key: R2_ACCESS_KEY_ID }
-      secretAccessKeySecretRef: { name: backup-env, key: R2_SECRET_ACCESS_KEY }
+      accessKeyIDSecretRef:
+        name: backup-env
+        key: R2_ACCESS_KEY_ID
+      secretAccessKeySecretRef:
+        name: backup-env
+        key: R2_SECRET_ACCESS_KEY
   backup:
     schedule: "0 3 * * *"
-    podSecurityContext: { runAsUser: 0 }
+    podSecurityContext:
+      runAsUser: 0
     successfulJobsHistoryLimit: 3
     failedJobsHistoryLimit: 3
   prune:

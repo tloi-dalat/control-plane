@@ -31,7 +31,8 @@ env:
   LOG_LEVEL: INFO
 
 envFrom:
-  - secretRef: { name: site-env }
+  - secretRef:
+      name: site-env
 
 podSecurityContext:
   runAsUser: 1001
@@ -40,9 +41,13 @@ podSecurityContext:
 
 volumes:
   - name: media
-    persistentVolumeClaim: { claimName: media }
+    persistentVolumeClaim:
+      claimName: media
   - name: problems
-    persistentVolumeClaim: { claimName: problems }
+    persistentVolumeClaim:
+      claimName: problems
 volumeMounts:
-  - { name: media, mountPath: /media }
-  - { name: problems, mountPath: /problems }
+  - name: media
+    mountPath: /media
+  - name: problems
+    mountPath: /problems

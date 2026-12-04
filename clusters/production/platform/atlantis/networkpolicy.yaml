@@ -4,11 +4,16 @@ metadata:
   name: atlantis
 spec:
   podSelector:
-    matchLabels: { app: atlantis, release: atlantis }
-  policyTypes: [Ingress]
+    matchLabels:
+      app: atlantis
+      release: atlantis
+  policyTypes:
+    - Ingress
   ingress:
     - from:
         - namespaceSelector:
-            matchLabels: { kubernetes.io/metadata.name: cloudflared }
+            matchLabels:
+              kubernetes.io/metadata.name: cloudflared
       ports:
-        - { port: 4141, protocol: TCP }
+        - port: 4141
+          protocol: TCP

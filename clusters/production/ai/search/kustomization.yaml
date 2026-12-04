@@ -20,11 +20,14 @@ helmCharts:
 configMapGenerator:
   - name: search-config
     namespace: ai
-    files: [settings.yml]
+    files:
+      - settings.yml
     options:
       disableNameSuffixHash: true
 patches:
-  - target: { group: apps, kind: Deployment }
+  - target:
+      group: apps
+      kind: Deployment
     patch: |-
       apiVersion: apps/v1
       kind: Deployment

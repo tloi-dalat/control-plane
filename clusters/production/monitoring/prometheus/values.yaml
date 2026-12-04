@@ -36,8 +36,11 @@ prometheusOperator:
   tls:
     enabled: false
   resources:
-    requests: { cpu: 20m, memory: 64Mi }
-    limits: { memory: 256Mi }
+    requests:
+      cpu: 20m
+      memory: 64Mi
+    limits:
+      memory: 256Mi
 
 prometheus:
   prometheusSpec:
@@ -50,14 +53,18 @@ prometheus:
     externalLabels:
       cluster: production
     resources:
-      requests: { cpu: 100m, memory: 512Mi }
-      limits: { memory: 2Gi }
+      requests:
+        cpu: 100m
+        memory: 512Mi
+      limits:
+        memory: 2Gi
     storageSpec:
       volumeClaimTemplate:
         spec:
           storageClassName: local-static
           volumeName: monitoring-prometheus
-          accessModes: [ReadWriteOnce]
+          accessModes:
+            - ReadWriteOnce
           resources:
             requests:
               storage: 20Gi
@@ -70,8 +77,15 @@ alertmanager:
       global:
         resolveTimeout: 5m
       templates:
-        - configMap: { name: notification-template, key: notification.tmpl }
-        - secret: { name: notification-prefix, key: prefix.tmpl }
+        - configMap:
+            name: notification-template
+            key: notification.tmpl
+        - secret:
+            name: notification-prefix
+            key: prefix.tmpl
     resources:
-      requests: { cpu: 10m, memory: 32Mi }
-      limits: { memory: 128Mi }
+      requests:
+        cpu: 10m
+        memory: 32Mi
+      limits:
+        memory: 128Mi
