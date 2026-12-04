@@ -9,30 +9,36 @@ helmCharts:
     namespace: online-judge
     releaseName: site
     valuesFile: values.yaml
-    additionalValuesFiles: [site.yaml]
+    additionalValuesFiles:
+      - site.yaml
   - repo: oci://ghcr.io/tloi-dalat/charts
     name: app
     version: 0.3.0
     namespace: online-judge
     releaseName: bridge
     valuesFile: values.yaml
-    additionalValuesFiles: [bridge.yaml]
+    additionalValuesFiles:
+      - bridge.yaml
   - repo: oci://ghcr.io/tloi-dalat/charts
     name: app
     version: 0.3.0
     namespace: online-judge
     releaseName: celery
     valuesFile: values.yaml
-    additionalValuesFiles: [celery.yaml]
+    additionalValuesFiles:
+      - celery.yaml
   - repo: oci://ghcr.io/tloi-dalat/charts
     name: app
     version: 0.3.0
     namespace: online-judge
     releaseName: beat
     valuesFile: values.yaml
-    additionalValuesFiles: [beat.yaml]
+    additionalValuesFiles:
+      - beat.yaml
 patches:
-  - target: { group: apps, kind: Deployment|StatefulSet }
+  - target:
+      group: apps
+      kind: Deployment|StatefulSet
     patch: |-
       apiVersion: apps/v1
       kind: Deployment

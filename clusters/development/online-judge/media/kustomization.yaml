@@ -11,4 +11,5 @@ helmCharts:
     valuesFile: values.yaml
 configMapGenerator:
   - name: media-nginx
-    files: [default.conf=nginx.conf]
+    files:
+      - default.conf=nginx.conf

@@ -18,15 +18,19 @@ spec:
       hot_standby_feedback: "on"
   managed:
     services:
-      disabledDefaultServices: [ro, r]
+      disabledDefaultServices:
+        - ro
+        - r
       additional:
         - selectorType: rw
           serviceTemplate:
-            metadata: { name: postgres-primary }
+            metadata:
+              name: postgres-primary
           updateStrategy: patch
         - selectorType: ro
           serviceTemplate:
-            metadata: { name: postgres-secondary }
+            metadata:
+              name: postgres-secondary
           updateStrategy: patch
     roles:
       - name: atlas
@@ -34,35 +38,49 @@ spec:
         login: true
         inherit: true
         connectionLimit: 10
-        inRoles: [online_quiz]
-        passwordSecret: { name: postgres-atlas }
+        inRoles:
+          - online_quiz
+        passwordSecret:
+          name: postgres-atlas
       - name: online_quiz
         ensure: present
         login: true
         inherit: true
         connectionLimit: -1
-        passwordSecret: { name: postgres-online-quiz }
+        passwordSecret:
+          name: postgres-online-quiz
       - name: developer
         ensure: present
         login: true
         inherit: true
         connectionLimit: 30
-        inRoles: [pg_read_all_data, pg_write_all_data]
-        passwordSecret: { name: postgres-developer }
+        inRoles:
+          - pg_read_all_data
+          - pg_write_all_data
+        passwordSecret:
+          name: postgres-developer
       - name: sqllab_read
         ensure: present
         login: true
         inherit: true
         connectionLimit: -1
-        inRoles: [pg_read_all_data]
-        passwordSecret: { name: postgres-sqllab-read }
+        inRoles:
+          - pg_read_all_data
+        passwordSecret:
+          name: postgres-sqllab-read
       - name: sqllab_write
         ensure: present
         login: true
         inherit: true
         connectionLimit: -1
-        inRoles: [pg_read_all_data, pg_write_all_data]
-        passwordSecret: { name: postgres-sqllab-write }
+        inRoles:
+          - pg_read_all_data
+          - pg_write_all_data
+        passwordSecret:
+          name: postgres-sqllab-write
   resources:
-    requests: { cpu: 50m, memory: 192Mi }
-    limits: { memory: 1Gi }
+    requests:
+      cpu: 50m
+      memory: 192Mi
+    limits:
+      memory: 1Gi

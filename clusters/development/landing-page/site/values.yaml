@@ -4,23 +4,42 @@ image:
   tag: main-878d4c1
 replicaCount: 1
 ports:
-  - { name: http, containerPort: 8080 }
+  - name: http
+    containerPort: 8080
 probes:
-  readiness: { httpGet: { path: /, port: http }, periodSeconds: 10 }
-  liveness: { httpGet: { path: /, port: http }, periodSeconds: 20, failureThreshold: 6 }
+  readiness:
+    httpGet:
+      path: /
+      port: http
+    periodSeconds: 10
+  liveness:
+    httpGet:
+      path: /
+      port: http
+    periodSeconds: 20
+    failureThreshold: 6
 volumes:
   - name: tmp
     emptyDir: {}
 volumeMounts:
-  - { name: tmp, mountPath: /tmp }
+  - name: tmp
+    mountPath: /tmp
 resources:
-  requests: { cpu: 10m, memory: 16Mi }
-  limits: { cpu: 250m, memory: 64Mi }
+  requests:
+    cpu: 10m
+    memory: 16Mi
+  limits:
+    cpu: 250m
+    memory: 64Mi
 networkPolicy:
   enabled: true
-  policyTypes: [Ingress]
+  policyTypes:
+    - Ingress
   ingress:
     - from:
-        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: cloudflared } }
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: cloudflared
       ports:
-        - { port: 8080, protocol: TCP }
+        - port: 8080
+          protocol: TCP

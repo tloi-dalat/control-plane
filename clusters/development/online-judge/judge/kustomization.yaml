@@ -11,9 +11,12 @@ helmCharts:
     valuesFile: values.yaml
 configMapGenerator:
   - name: judge-config
-    files: [judge.yml]
+    files:
+      - judge.yml
 patches:
-  - target: { group: apps, kind: Deployment|StatefulSet }
+  - target:
+      group: apps
+      kind: Deployment|StatefulSet
     patch: |-
       apiVersion: apps/v1
       kind: Deployment

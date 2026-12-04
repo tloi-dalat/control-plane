@@ -4,8 +4,16 @@ metadata:
   name: tloi
   namespace: infisical
 spec:
-  infisicalConnectionRef: { name: infisical-cloud, namespace: infisical }
+  infisicalConnectionRef:
+    name: infisical-cloud
+    namespace: infisical
   method: universal
   universal:
-    clientIdRef: { name: infisical-bootstrap, namespace: infisical, key: clientId }
-    clientSecretRef: { name: infisical-bootstrap, namespace: infisical, key: clientSecret }
+    clientIdRef:
+      name: infisical-bootstrap
+      namespace: infisical
+      key: clientId
+    clientSecretRef:
+      name: infisical-bootstrap
+      namespace: infisical
+      key: clientSecret
