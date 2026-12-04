@@ -34,8 +34,11 @@ grafana:
       check_for_plugin_updates: false
   sidecar:
     resources:
-      requests: { cpu: 5m, memory: 64Mi }
-      limits: { memory: 128Mi }
+      requests:
+        cpu: 5m
+        memory: 64Mi
+      limits:
+        memory: 128Mi
     dashboards:
       searchNamespace: monitoring
       resource: configmap
@@ -52,8 +55,11 @@ grafana:
       matchLabels:
         kubernetes.io/metadata.name: cloudflared
   resources:
-    requests: { cpu: 10m, memory: 128Mi }
-    limits: { memory: 1Gi }
+    requests:
+      cpu: 10m
+      memory: 128Mi
+    limits:
+      memory: 1Gi
 
 kubeEtcd:
   enabled: false
@@ -88,8 +94,11 @@ prometheusOperator:
   tls:
     enabled: false
   resources:
-    requests: { cpu: 20m, memory: 64Mi }
-    limits: { memory: 256Mi }
+    requests:
+      cpu: 20m
+      memory: 64Mi
+    limits:
+      memory: 256Mi
 
 prometheus:
   prometheusSpec:
@@ -102,14 +111,18 @@ prometheus:
     externalLabels:
       cluster: development
     resources:
-      requests: { cpu: 50m, memory: 256Mi }
-      limits: { memory: 1536Mi }
+      requests:
+        cpu: 50m
+        memory: 256Mi
+      limits:
+        memory: 1536Mi
     storageSpec:
       volumeClaimTemplate:
         spec:
           storageClassName: local-static
           volumeName: monitoring-prometheus
-          accessModes: [ReadWriteOnce]
+          accessModes:
+            - ReadWriteOnce
           resources:
             requests:
               storage: 6Gi
@@ -122,8 +135,15 @@ alertmanager:
       global:
         resolveTimeout: 5m
       templates:
-        - configMap: { name: notification-template, key: notification.tmpl }
-        - secret: { name: notification-prefix, key: prefix.tmpl }
+        - configMap:
+            name: notification-template
+            key: notification.tmpl
+        - secret:
+            name: notification-prefix
+            key: prefix.tmpl
     resources:
-      requests: { cpu: 10m, memory: 32Mi }
-      limits: { memory: 128Mi }
+      requests:
+        cpu: 10m
+        memory: 32Mi
+      limits:
+        memory: 128Mi

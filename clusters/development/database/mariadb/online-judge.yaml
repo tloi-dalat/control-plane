@@ -4,7 +4,8 @@ metadata:
   name: online-judge
 spec:
   name: online_judge
-  mariaDbRef: { name: mariadb }
+  mariaDbRef:
+    name: mariadb
   characterSet: utf8mb4
   collate: utf8mb4_general_ci
   cleanupPolicy: Skip
@@ -15,9 +16,12 @@ metadata:
   name: online-judge
 spec:
   name: online_judge
-  mariaDbRef: { name: mariadb }
+  mariaDbRef:
+    name: mariadb
   host: "10.42.%"
-  passwordSecretKeyRef: { name: mariadb-env, key: ONLINE_JUDGE_PASSWORD }
+  passwordSecretKeyRef:
+    name: mariadb-env
+    key: ONLINE_JUDGE_PASSWORD
   maxUserConnections: 100
   cleanupPolicy: Skip
 ---
@@ -26,10 +30,12 @@ kind: Grant
 metadata:
   name: online-judge
 spec:
-  mariaDbRef: { name: mariadb }
+  mariaDbRef:
+    name: mariadb
   username: online_judge
   host: "10.42.%"
   database: online_judge
   table: "*"
-  privileges: [ALL PRIVILEGES]
+  privileges:
+    - ALL PRIVILEGES
   cleanupPolicy: Skip

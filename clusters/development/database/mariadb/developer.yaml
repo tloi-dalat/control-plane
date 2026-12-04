@@ -4,9 +4,12 @@ metadata:
   name: developer
 spec:
   name: developer
-  mariaDbRef: { name: mariadb }
+  mariaDbRef:
+    name: mariadb
   host: "10.42.%"
-  passwordSecretKeyRef: { name: mariadb-env, key: DEVELOPER_PASSWORD }
+  passwordSecretKeyRef:
+    name: mariadb-env
+    key: DEVELOPER_PASSWORD
   maxUserConnections: 30
   cleanupPolicy: Skip
 ---
@@ -15,10 +18,15 @@ kind: Grant
 metadata:
   name: developer-online-judge
 spec:
-  mariaDbRef: { name: mariadb }
+  mariaDbRef:
+    name: mariadb
   username: developer
   host: "10.42.%"
   database: online_judge
   table: "*"
-  privileges: [SELECT, INSERT, UPDATE, DELETE]
+  privileges:
+    - SELECT
+    - INSERT
+    - UPDATE
+    - DELETE
   cleanupPolicy: Skip

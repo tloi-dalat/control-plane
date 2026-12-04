@@ -4,18 +4,30 @@ metadata:
   name: postgres
 spec:
   podSelector:
-    matchLabels: { cnpg.io/cluster: postgres }
-  policyTypes: [Ingress]
+    matchLabels:
+      cnpg.io/cluster: postgres
+  policyTypes:
+    - Ingress
   ingress:
     - from:
         - podSelector: {}
     - from:
-        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: online-quiz } }
-        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: platform } }
-        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: cloudflared } }
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: online-quiz
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: platform
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: cloudflared
       ports:
-        - { port: 5432, protocol: TCP }
+        - port: 5432
+          protocol: TCP
     - from:
-        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: monitoring } }
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
       ports:
-        - { port: 9187, protocol: TCP }
+        - port: 9187
+          protocol: TCP

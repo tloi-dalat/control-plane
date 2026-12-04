@@ -5,7 +5,8 @@ metadata:
   namespace: monitoring
 spec:
   namespaceSelector:
-    matchNames: [argocd]
+    matchNames:
+      - argocd
   selector:
     matchLabels:
       app.kubernetes.io/name: argocd-metrics

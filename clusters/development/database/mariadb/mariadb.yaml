@@ -41,7 +41,10 @@ spec:
     max_connections=200
     binlog_expire_logs_seconds=604800
   resources:
-    requests: { cpu: 50m, memory: 512Mi }
-    limits: { memory: 1536Mi }
+    requests:
+      cpu: 50m
+      memory: 512Mi
+    limits:
+      memory: 1536Mi
   metrics:
     enabled: true
