@@ -44,7 +44,7 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "The VPS CPU is {{ $value | humanizePercentage }} busy"
+            summary: "The node's CPU is {{ $value | humanizePercentage }} busy"
             description: "Everything shares this CPU, judges included. Time to lower limits or add CPU."
         - alert: NodeMemoryHigh
           expr: 1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes > 0.85
@@ -52,7 +52,7 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "The VPS memory is {{ $value | humanizePercentage }} used"
+            summary: "The node's memory is {{ $value | humanizePercentage }} used"
             description: "Containers start getting OOM killed when it runs out. Time to lower limits or add memory."
         - alert: NodeDiskHigh
           expr: 1 - node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs", mountpoint!~"/boot.*"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs", mountpoint!~"/boot.*"} > 0.8
@@ -60,7 +60,7 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: "`{{ $labels.mountpoint }}` on the VPS is {{ $value | humanizePercentage }} full"
+            summary: "`{{ $labels.mountpoint }}` on the node is {{ $value | humanizePercentage }} full"
             description: "All data under `/home/tloi/data` (databases, media, problems) lives on this disk. Clean up or grow the disk before it fills."
         - alert: NodeRequestsHigh
           expr: |
