@@ -2,8 +2,7 @@ name: dispatch
 run-name: Sync ${{ github.event.client_payload.environment }}/${{ github.event.client_payload.namespace }} ${{ github.event.client_payload.apps }} → ${{ github.event.client_payload.version }} (${{ github.event.client_payload.actor }})
 on:
   repository_dispatch:
-    types:
-      - sync-version
+    types: [sync-version]
 jobs:
   sync:
     permissions:

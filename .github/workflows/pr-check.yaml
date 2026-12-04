@@ -1,13 +1,8 @@
 name: 'check'
 on:
   pull_request:
-    branches:
-      - main
-    types:
-      - opened
-      - edited
-      - synchronize
-      - reopened
+    branches: [main]
+    types: [opened, edited, synchronize, reopened]
 
 concurrency:
   group: pr-check-${{ github.head_ref }}
