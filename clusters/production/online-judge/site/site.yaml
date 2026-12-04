@@ -6,25 +6,52 @@ autoscaling:
   behavior:
     scaleUp:
       stabilizationWindowSeconds: 0
-      policies: [{ type: Pods, value: 2, periodSeconds: 60 }]
+      policies:
+        - type: Pods
+          value: 2
+          periodSeconds: 60
     scaleDown:
       stabilizationWindowSeconds: 600
-      policies: [{ type: Pods, value: 1, periodSeconds: 120 }]
+      policies:
+        - type: Pods
+          value: 1
+          periodSeconds: 120
 strategy:
   type: RollingUpdate
-  rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  rollingUpdate:
+    maxUnavailable: 0
+    maxSurge: 1
 ports:
-  - { name: http, containerPort: 8000 }
+  - name: http
+    containerPort: 8000
 probes:
-  readiness: { tcpSocket: { port: http }, periodSeconds: 10 }
-  liveness: { tcpSocket: { port: http }, periodSeconds: 20, failureThreshold: 6 }
+  readiness:
+    tcpSocket:
+      port: http
+    periodSeconds: 10
+  liveness:
+    tcpSocket:
+      port: http
+    periodSeconds: 20
+    failureThreshold: 6
 resources:
-  requests: { cpu: 300m, memory: 384Mi }
-  limits: { cpu: "1", memory: 768Mi }
+  requests:
+    cpu: 300m
+    memory: 384Mi
+  limits:
+    cpu: "1"
+    memory: 768Mi
 
 migrate:
   enabled: true
-  command: ["python", "manage.py", "migrate", "--noinput"]
+  command:
+    - "python"
+    - "manage.py"
+    - "migrate"
+    - "--noinput"
   resources:
-    requests: { cpu: 100m, memory: 256Mi }
-    limits: { memory: 512Mi }
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 512Mi

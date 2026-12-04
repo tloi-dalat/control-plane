@@ -10,7 +10,9 @@ helmCharts:
     releaseName: redis
     valuesFile: values.yaml
 patches:
-  - target: { group: apps, kind: Deployment|StatefulSet }
+  - target:
+      group: apps
+      kind: Deployment|StatefulSet
     patch: |-
       apiVersion: apps/v1
       kind: Deployment

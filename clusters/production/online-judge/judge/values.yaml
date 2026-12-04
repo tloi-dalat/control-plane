@@ -3,41 +3,75 @@ replicaCount: 5
 image:
   repository: ghcr.io/tloi-dalat/online-judge-judge
   tag: 0.2.0
-args: ["run", "-c", "/config/judge.yml", "bridge"]
+args:
+  - "run"
+  - "-c"
+  - "/config/judge.yml"
+  - "bridge"
 env:
   DMOJ_SKIP_DEV_INSTALL: "1"
   DMOJ_JUDGE_INDEX:
-    valueFrom: { fieldRef: { fieldPath: "metadata.labels['apps.kubernetes.io/pod-index']" } }
+    valueFrom:
+      fieldRef:
+        fieldPath: "metadata.labels['apps.kubernetes.io/pod-index']"
   DMOJ_JUDGE_KEY:
-    valueFrom: { secretKeyRef: { name: judge-env, key: DMOJ_JUDGE_KEY } }
+    valueFrom:
+      secretKeyRef:
+        name: judge-env
+        key: DMOJ_JUDGE_KEY
   DMOJ_JUDGE_NAME: judge-$(DMOJ_JUDGE_INDEX)
 securityContext:
   allowPrivilegeEscalation: false
-  capabilities: { add: ["SYS_PTRACE"] }
-  seccompProfile: { type: Unconfined }
+  capabilities:
+    add:
+      - "SYS_PTRACE"
+  seccompProfile:
+    type: Unconfined
 resources:
-  requests: { cpu: 500m, memory: 512Mi }
-  limits: { cpu: "2", memory: 1536Mi }
+  requests:
+    cpu: 500m
+    memory: 512Mi
+  limits:
+    cpu: "2"
+    memory: 1536Mi
 volumes:
   - name: config
-    configMap: { name: judge-config }
+    configMap:
+      name: judge-config
   - name: problems
-    persistentVolumeClaim: { claimName: problems, readOnly: true }
+    persistentVolumeClaim:
+      claimName: problems
+      readOnly: true
 volumeMounts:
-  - { name: config, mountPath: /config, readOnly: true }
-  - { name: problems, mountPath: /problems, readOnly: true }
+  - name: config
+    mountPath: /config
+    readOnly: true
+  - name: problems
+    mountPath: /problems
+    readOnly: true
 networkPolicy:
   enabled: true
-  policyTypes: [Ingress, Egress]
+  policyTypes:
+    - Ingress
+    - Egress
   ingress: []
   egress:
     - to:
-        - podSelector: { matchLabels: { app.kubernetes.io/name: bridge } }
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: bridge
       ports:
-        - { port: 9999, protocol: TCP }
+        - port: 9999
+          protocol: TCP
     - to:
-        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: kube-system } }
-          podSelector: { matchLabels: { k8s-app: kube-dns } }
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
       ports:
-        - { port: 53, protocol: UDP }
-        - { port: 53, protocol: TCP }
+        - port: 53
+          protocol: UDP
+        - port: 53
+          protocol: TCP

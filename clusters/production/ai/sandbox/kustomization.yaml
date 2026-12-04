@@ -19,7 +19,9 @@ helmCharts:
     releaseName: sandbox-mcp
     valuesFile: sandbox-mcp.yaml
 patches:
-  - target: { group: apps, kind: Deployment }
+  - target:
+      group: apps
+      kind: Deployment
     patch: |-
       apiVersion: apps/v1
       kind: Deployment
@@ -27,7 +29,10 @@ patches:
         name: any
         annotations:
           secrets.infisical.com/auto-reload: "true"
-  - target: { group: apps, kind: Deployment, name: sandbox }
+  - target:
+      group: apps
+      kind: Deployment
+      name: sandbox
     patch: |-
       apiVersion: apps/v1
       kind: Deployment

@@ -41,12 +41,17 @@ spec:
     max_connections=300
     binlog_expire_logs_seconds=604800
   resources:
-    requests: { cpu: 250m, memory: 2560Mi }
-    limits: { memory: 4Gi }
+    requests:
+      cpu: 250m
+      memory: 2560Mi
+    limits:
+      memory: 4Gi
   env:
     - name: BACKUP_PASSWORD
       valueFrom:
-        secretKeyRef: { name: mariadb-env, key: BACKUP_PASSWORD }
+        secretKeyRef:
+          name: mariadb-env
+          key: BACKUP_PASSWORD
   podMetadata:
     annotations:
       k8up.io/backupcommand: sh -c 'mariadb-dump -h mariadb-secondary -ubackup -p"$BACKUP_PASSWORD" --all-databases --single-transaction --routines --events'
