@@ -1,7 +1,7 @@
 url: https://oq.tloi.shop
 image:
   repository: ghcr.io/tloi-dalat/online-quiz-site
-  tag: main-29719da
+  tag: main-94d240f
 replicaCount: 1
 strategy:
   type: RollingUpdate
