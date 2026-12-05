@@ -2,7 +2,7 @@ kind: StatefulSet
 replicaCount: 1
 image:
   repository: ghcr.io/tloi-dalat/online-judge-judge
-  tag: main-4edfa10
+  tag: main-1678a2b
 args:
   - "run"
   - "-c"
