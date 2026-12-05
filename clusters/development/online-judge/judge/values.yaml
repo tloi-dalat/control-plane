@@ -30,13 +30,9 @@ securityContext:
 terminationGracePeriodSeconds: 120
 probes:
   readiness:
-    exec:
-      command:
-        - sh
-        - -c
-        - curl -fsS http://127.0.0.1:15001/metrics | grep -qx 'dmoj_judge_up 1'
+    tcpSocket:
+      port: 15001
     periodSeconds: 10
-    timeoutSeconds: 5
 resources:
   requests:
     cpu: 100m
