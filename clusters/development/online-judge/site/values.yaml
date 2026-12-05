@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/tloi-dalat/online-judge-site
-  tag: main-3d150f6
+  tag: main-139c049
 
 env:
   SITE_FULL_URL: https://oj.tloi.shop
