@@ -27,6 +27,12 @@ securityContext:
       - "SYS_PTRACE"
   seccompProfile:
     type: Unconfined
+terminationGracePeriodSeconds: 120
+probes:
+  readiness:
+    tcpSocket:
+      port: 15001
+    periodSeconds: 10
 resources:
   requests:
     cpu: 500m
