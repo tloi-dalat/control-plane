@@ -1,5 +1,5 @@
 kind: StatefulSet
-replicaCount: 1
+replicaCount: 2
 image:
   repository: ghcr.io/tloi-dalat/online-judge-judge
   tag: main-eec6f02
