@@ -19,7 +19,7 @@ spec:
     metadata:
       name: '{{ index .path.segments 2 }}-{{ index .path.segments 3 }}'
       annotations:
-        argocd.argoproj.io/manifest-generate-paths: .
+        argocd.argoproj.io/manifest-generate-paths: .;/components
     spec:
       project: default
       source:

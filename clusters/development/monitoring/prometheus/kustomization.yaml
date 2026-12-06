@@ -14,38 +14,8 @@ configMapGenerator:
       - notification.tmpl
     options:
       disableNameSuffixHash: true
-  - name: grafana-dashboard-argocd
-    namespace: monitoring
-    files:
-      - dashboards/argocd.json
-    options:
-      disableNameSuffixHash: true
-      labels:
-        grafana_dashboard: "1"
-  - name: grafana-dashboard-cloudflared
-    namespace: monitoring
-    files:
-      - dashboards/cloudflared.json
-    options:
-      disableNameSuffixHash: true
-      labels:
-        grafana_dashboard: "1"
-  - name: grafana-dashboard-mariadb
-    namespace: monitoring
-    files:
-      - dashboards/mariadb.json
-    options:
-      disableNameSuffixHash: true
-      labels:
-        grafana_dashboard: "1"
-  - name: grafana-dashboard-postgres
-    namespace: monitoring
-    files:
-      - dashboards/postgres.json
-    options:
-      disableNameSuffixHash: true
-      labels:
-        grafana_dashboard: "1"
+components:
+  - ../../../../components/grafana-dashboards
 helmCharts:
   - repo: https://prometheus-community.github.io/helm-charts
     name: kube-prometheus-stack
