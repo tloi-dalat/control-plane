@@ -19,7 +19,7 @@ env:
   REDIS_PASSWORD:
     valueFrom:
       secretKeyRef:
-        name: site-env
+        name: redis-env
         key: REDIS_PASSWORD
 ports:
   - name: redis
