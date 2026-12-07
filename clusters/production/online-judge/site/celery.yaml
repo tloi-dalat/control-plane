@@ -8,6 +8,17 @@ command:
   - "info"
   - "--concurrency"
   - "2"
+probes:
+  liveness:
+    exec:
+      command:
+        - "sh"
+        - "-c"
+        - "celery -A dmoj_celery inspect ping -d celery@$HOSTNAME --timeout 10"
+    initialDelaySeconds: 60
+    periodSeconds: 120
+    timeoutSeconds: 30
+    failureThreshold: 3
 resources:
   requests:
     cpu: 100m
