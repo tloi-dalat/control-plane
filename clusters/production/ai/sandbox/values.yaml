@@ -1,3 +1,4 @@
+environment: production
 replicaCount: 0
 image:
   repository: quay.io/jupyter/scipy-notebook
@@ -12,11 +13,7 @@ args:
     pip install --no-cache-dir jupyter-collaboration==5.0.4 jupyter-mcp-tools==0.1.8 &&
       exec start-notebook.py --ServerApp.allow_origin='*' --ServerApp.disable_check_xsrf=True
 env:
-  JUPYTER_TOKEN:
-    valueFrom:
-      secretKeyRef:
-        name: sandbox-env
-        key: JUPYTER_TOKEN
+  JUPYTER_TOKEN: ${JUPYTER_TOKEN}
 ports:
   - name: http
     containerPort: 8888

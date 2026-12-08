@@ -1,3 +1,4 @@
+environment: production
 image:
   repository: ghcr.io/tloi-dalat/online-judge-event
   tag: 0.10.0

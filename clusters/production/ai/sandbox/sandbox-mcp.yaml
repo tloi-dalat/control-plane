@@ -1,3 +1,4 @@
+environment: production
 replicaCount: 0
 image:
   repository: datalayer/jupyter-mcp-server
@@ -9,16 +10,8 @@ env:
   PORT: "4040"
   JUPYTER_URL: http://sandbox.ai.svc.cluster.local:8888
   ALLOW_IMG_OUTPUT: "false"
-  JUPYTER_TOKEN:
-    valueFrom:
-      secretKeyRef:
-        name: sandbox-env
-        key: JUPYTER_TOKEN
-  MCP_TOKEN:
-    valueFrom:
-      secretKeyRef:
-        name: sandbox-env
-        key: MCP_TOKEN
+  JUPYTER_TOKEN: ${ai.sandbox.JUPYTER_TOKEN}
+  MCP_TOKEN: ${ai.sandbox.MCP_TOKEN}
 ports:
   - name: http
     containerPort: 4040

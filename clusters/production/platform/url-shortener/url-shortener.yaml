@@ -1,3 +1,4 @@
+environment: production
 url: https://link.tloi.vn
 image:
   repository: shlinkio/shlink
@@ -6,16 +7,16 @@ env:
   DEFAULT_DOMAIN: link.tloi.vn
   IS_HTTPS_ENABLED: "true"
   DEFAULT_BASE_URL_REDIRECT: https://tloi.vn
+  INITIAL_API_KEY: ${INITIAL_API_KEY}
   DB_DRIVER: postgres
   DB_HOST: postgres-primary.database.svc.cluster.local
   DB_PORT: "5432"
   DB_NAME: url_shortener
   DB_USER: url_shortener
+  DB_PASSWORD: ${database.postgres.URL_SHORTENER_PASSWORD}
   WEB_WORKER_NUM: "4"
   TASK_WORKER_NUM: "2"
-envFrom:
-  - secretRef:
-      name: url-shortener-env
+  GEOLITE_LICENSE_KEY: ${GEOLITE_LICENSE_KEY}
 ports:
   - name: http
     containerPort: 8080

@@ -1,3 +1,4 @@
+environment: production
 kind: StatefulSet
 replicaCount: 5
 image:
@@ -14,11 +15,7 @@ env:
     valueFrom:
       fieldRef:
         fieldPath: "metadata.labels['apps.kubernetes.io/pod-index']"
-  DMOJ_JUDGE_KEY:
-    valueFrom:
-      secretKeyRef:
-        name: judge-env
-        key: DMOJ_JUDGE_KEY
+  DMOJ_JUDGE_KEY: ${DMOJ_JUDGE_KEY}
   DMOJ_JUDGE_NAME: judge-$(DMOJ_JUDGE_INDEX)
 securityContext:
   allowPrivilegeEscalation: false

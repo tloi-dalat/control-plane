@@ -1,10 +1,10 @@
+environment: production
 replicaCount: 0
 image:
   repository: unclecode/crawl4ai
   tag: 0.9.5
-envFrom:
-  - secretRef:
-      name: browser-env
+env:
+  CRAWL4AI_API_TOKEN: ${CRAWL4AI_API_TOKEN}
 ports:
   - name: http
     containerPort: 11235

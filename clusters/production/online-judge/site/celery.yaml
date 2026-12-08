@@ -1,3 +1,5 @@
+infisical:
+  secretName: site-env
 replicaCount: 1
 command:
   - "celery"
