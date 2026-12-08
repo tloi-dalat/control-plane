@@ -1,3 +1,4 @@
+environment: production
 replicaCount: 0
 image:
   repository: ollama/ollama

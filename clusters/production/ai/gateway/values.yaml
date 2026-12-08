@@ -1,3 +1,4 @@
+environment: production
 replicaCount: 0
 image:
   repository: ghcr.io/berriai/litellm
@@ -7,9 +8,11 @@ args:
   - "/app/config/config.yaml"
   - "--port"
   - "4000"
-envFrom:
-  - secretRef:
-      name: gateway-env
+env:
+  LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+  SEARCH_MCP_TOKEN: ${ai.search.MCP_HTTP_AUTH_TOKEN}
+  BROWSER_MCP_TOKEN: ${ai.browser.CRAWL4AI_API_TOKEN}
+  SANDBOX_MCP_TOKEN: ${ai.sandbox.MCP_TOKEN}
 ports:
   - name: http
     containerPort: 4000

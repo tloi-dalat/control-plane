@@ -1,3 +1,4 @@
+environment: production
 image:
   repository: cloudflare/cloudflared
   tag: 2026.9.3
@@ -9,11 +10,9 @@ args:
   - "0.0.0.0:2000"
   - "run"
 env:
-  TUNNEL_TOKEN:
-    valueFrom:
-      secretKeyRef:
-        name: tunnel-env
-        key: TUNNEL_TOKEN
+  TUNNEL_TOKEN: ${TUNNEL_TOKEN}
+infisical:
+  path: /cloudflared
 ports:
   - name: metrics
     containerPort: 2000

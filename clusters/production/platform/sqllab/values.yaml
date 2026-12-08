@@ -1,3 +1,4 @@
+environment: production
 image:
   repository: dbgate/dbgate
   tag: 7.3.4
@@ -11,16 +12,15 @@ env:
   SERVER_mariadb: mariadb-secondary.database.svc.cluster.local
   PORT_mariadb: "3306"
   USER_mariadb: sqllab_read
+  PASSWORD_mariadb: ${database.mariadb.SQLLAB_READ_PASSWORD}
   READONLY_mariadb: "1"
   LABEL_postgres: PostgreSQL secondary
   ENGINE_postgres: postgres@dbgate-plugin-postgres
   SERVER_postgres: postgres-secondary.database.svc.cluster.local
   PORT_postgres: "5432"
   USER_postgres: sqllab_read
+  PASSWORD_postgres: ${database.postgres.SQLLAB_READ_PASSWORD}
   READONLY_postgres: "1"
-envFrom:
-  - secretRef:
-      name: sqllab-env
 ports:
   - name: http
     containerPort: 3000
