@@ -40,16 +40,16 @@ resources:
     cpu: "1"
     memory: 768Mi
 
-migrate:
-  enabled: true
-  command:
-    - "python"
-    - "manage.py"
-    - "migrate"
-    - "--noinput"
-  resources:
-    requests:
-      cpu: 50m
-      memory: 128Mi
-    limits:
-      memory: 512Mi
+jobs:
+  migrate:
+    command:
+      - "python"
+      - "manage.py"
+      - "migrate"
+      - "--noinput"
+    resources:
+      requests:
+        cpu: 50m
+        memory: 128Mi
+      limits:
+        memory: 512Mi

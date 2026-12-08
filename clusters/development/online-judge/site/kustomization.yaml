@@ -5,7 +5,7 @@ helmGlobals:
 helmCharts:
   - repo: oci://ghcr.io/tloi-dalat/charts
     name: app
-    version: 0.3.0
+    version: 0.4.0
     namespace: online-judge
     releaseName: site
     valuesFile: values.yaml
@@ -13,7 +13,7 @@ helmCharts:
       - site.yaml
   - repo: oci://ghcr.io/tloi-dalat/charts
     name: app
-    version: 0.3.0
+    version: 0.4.0
     namespace: online-judge
     releaseName: bridge
     valuesFile: values.yaml
@@ -21,7 +21,7 @@ helmCharts:
       - bridge.yaml
   - repo: oci://ghcr.io/tloi-dalat/charts
     name: app
-    version: 0.3.0
+    version: 0.4.0
     namespace: online-judge
     releaseName: celery
     valuesFile: values.yaml
@@ -29,20 +29,9 @@ helmCharts:
       - celery.yaml
   - repo: oci://ghcr.io/tloi-dalat/charts
     name: app
-    version: 0.3.0
+    version: 0.4.0
     namespace: online-judge
     releaseName: beat
     valuesFile: values.yaml
     additionalValuesFiles:
       - beat.yaml
-patches:
-  - target:
-      group: apps
-      kind: Deployment|StatefulSet
-    patch: |-
-      apiVersion: apps/v1
-      kind: Deployment
-      metadata:
-        name: any
-        annotations:
-          secrets.infisical.com/auto-reload: "true"

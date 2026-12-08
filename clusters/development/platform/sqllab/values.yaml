@@ -11,16 +11,21 @@ env:
   SERVER_mariadb: mariadb-secondary.database.svc.cluster.local
   PORT_mariadb: "3306"
   USER_mariadb: sqllab_read
+  PASSWORD_mariadb: ${PASSWORD_MARIADB}
   READONLY_mariadb: "1"
   LABEL_postgres: PostgreSQL secondary
   ENGINE_postgres: postgres@dbgate-plugin-postgres
   SERVER_postgres: postgres-secondary.database.svc.cluster.local
   PORT_postgres: "5432"
   USER_postgres: sqllab_read
+  PASSWORD_postgres: ${PASSWORD_POSTGRES}
   READONLY_postgres: "1"
-envFrom:
-  - secretRef:
-      name: sqllab-env
+infisical:
+  environment: development
+  project: control-plane
+  auth:
+    name: tloi
+    namespace: infisical
 ports:
   - name: http
     containerPort: 3000

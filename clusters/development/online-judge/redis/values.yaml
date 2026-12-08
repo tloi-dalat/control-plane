@@ -16,11 +16,13 @@ args:
   - "--maxmemory-policy"
   - "volatile-lru"
 env:
-  REDIS_PASSWORD:
-    valueFrom:
-      secretKeyRef:
-        name: redis-env
-        key: REDIS_PASSWORD
+  REDIS_PASSWORD: ${REDIS_PASSWORD}
+infisical:
+  environment: development
+  project: control-plane
+  auth:
+    name: tloi
+    namespace: infisical
 ports:
   - name: redis
     containerPort: 6379
