@@ -12,13 +12,13 @@ env:
   SERVER_mariadb: mariadb-primary.database.svc.cluster.local
   PORT_mariadb: "3306"
   USER_mariadb: sqllab_write
-  PASSWORD_mariadb: ${PASSWORD_MARIADB}
+  PASSWORD_mariadb: ${database.mariadb.SQLLAB_WRITE_PASSWORD}
   LABEL_postgres: PostgreSQL primary
   ENGINE_postgres: postgres@dbgate-plugin-postgres
   SERVER_postgres: postgres-primary.database.svc.cluster.local
   PORT_postgres: "5432"
   USER_postgres: sqllab_write
-  PASSWORD_postgres: ${PASSWORD_POSTGRES}
+  PASSWORD_postgres: ${database.postgres.SQLLAB_WRITE_PASSWORD}
 ports:
   - name: http
     containerPort: 3000
