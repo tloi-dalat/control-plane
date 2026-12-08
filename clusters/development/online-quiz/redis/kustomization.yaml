@@ -5,18 +5,7 @@ helmGlobals:
 helmCharts:
   - repo: oci://ghcr.io/tloi-dalat/charts
     name: app
-    version: 0.3.0
+    version: 0.4.1
     namespace: online-quiz
     releaseName: redis
     valuesFile: values.yaml
-patches:
-  - target:
-      group: apps
-      kind: Deployment|StatefulSet
-    patch: |-
-      apiVersion: apps/v1
-      kind: Deployment
-      metadata:
-        name: any
-        annotations:
-          secrets.infisical.com/auto-reload: "true"

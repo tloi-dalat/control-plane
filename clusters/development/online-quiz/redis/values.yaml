@@ -1,3 +1,4 @@
+environment: development
 image:
   repository: redis
   tag: 7.4.11-alpine
@@ -16,11 +17,7 @@ args:
   - "--maxmemory-policy"
   - "volatile-lru"
 env:
-  REDIS_PASSWORD:
-    valueFrom:
-      secretKeyRef:
-        name: redis-env
-        key: REDIS_PASSWORD
+  REDIS_PASSWORD: ${REDIS_PASSWORD}
 ports:
   - name: redis
     containerPort: 6379

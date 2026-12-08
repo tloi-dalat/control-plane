@@ -1,3 +1,4 @@
+environment: development
 url: https://tloi.shop
 image:
   repository: ghcr.io/tloi-dalat/landing-page-site

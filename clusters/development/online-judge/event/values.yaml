@@ -1,3 +1,4 @@
+environment: development
 image:
   repository: ghcr.io/tloi-dalat/online-judge-event
   tag: main-139c049

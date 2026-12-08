@@ -1,3 +1,4 @@
+environment: development
 image:
   repository: ghcr.io/tloi-dalat/online-judge-site
   tag: main-139c049
@@ -6,33 +7,42 @@ env:
   SITE_FULL_URL: https://oj.tloi.shop
   DMOJ_CANONICAL: oj.tloi.shop
   SITE_NAME: TLOJ
+  SECRET_KEY: ${SECRET_KEY}
   DEBUG: "true"
   REGISTRATION_OPEN: "true"
+  TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY}
+  TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY}
+  SOCIAL_AUTH_GOOGLE_OAUTH2_KEY: ${SOCIAL_AUTH_GOOGLE_OAUTH2_KEY}
+  SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET: ${SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET}
   DATABASE_HOST: mariadb-primary.database.svc.cluster.local
   DATABASE_PORT: "3306"
   DATABASE_NAME: online_judge
   DATABASE_USER: online_judge
+  DATABASE_PASSWORD: ${DATABASE_PASSWORD}
   REDIS_HOST: redis
+  REDIS_PASSWORD: ${online-judge.redis.REDIS_PASSWORD}
   REDIS_CACHE_DB: "1"
   REDIS_CELERY_DB: "2"
   DMOJ_PROBLEM_DATA_ROOT: /problems
   MEDIA_ROOT: /media
   BRIDGED_DJANGO_CONNECT: bridge:9998
   EVENT_DAEMON_POST: ws://event:15101/
+  EVENT_DAEMON_CONTEST_KEY: ${EVENT_DAEMON_CONTEST_KEY}
+  EVENT_DAEMON_SUBMISSION_KEY: ${EVENT_DAEMON_SUBMISSION_KEY}
+  EVENT_DAEMON_TICKET_KEY: ${EVENT_DAEMON_TICKET_KEY}
   EMAIL_BACKEND: django.core.mail.backends.smtp.EmailBackend
   EMAIL_HOST: mail.tloi.vn
   EMAIL_PORT: "587"
   EMAIL_USE_TLS: "true"
   EMAIL_HOST_USER: no-reply@tloi.vn
+  EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD}
   DEFAULT_FROM_EMAIL: Thang Long Da Lat Olympiad in Informatics <no-reply@tloi.vn>
   SERVER_EMAIL: Thang Long Da Lat Olympiad in Informatics <no-reply@tloi.vn>
   ADMINS: kitsune:minhquandinhcao@gmail.com
   VNOJ_POLYGON_API_USERNAME: tloj
+  VNOJ_POLYGON_API_KEY: ${VNOJ_POLYGON_API_KEY}
+  VNOJ_POLYGON_API_SECRET: ${VNOJ_POLYGON_API_SECRET}
   LOG_LEVEL: INFO
-
-envFrom:
-  - secretRef:
-      name: site-env
 
 podSecurityContext:
   runAsUser: 1001

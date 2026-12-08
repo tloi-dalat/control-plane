@@ -1,3 +1,4 @@
+environment: development
 url: https://oq.tloi.shop
 image:
   repository: ghcr.io/tloi-dalat/online-quiz-site
@@ -11,18 +12,17 @@ strategy:
 
 env:
   SITE_FULL_URL: https://oq.tloi.shop
+  SECRET_KEY: ${SECRET_KEY}
   DEBUG: "true"
   DATABASE_HOST: postgres-primary.database.svc.cluster.local
   DATABASE_PORT: "5432"
   DATABASE_NAME: online_quiz
   DATABASE_USER: online_quiz
+  DATABASE_PASSWORD: ${DATABASE_PASSWORD}
   REDIS_HOST: redis
+  REDIS_PASSWORD: ${online-quiz.redis.REDIS_PASSWORD}
   REDIS_CACHE_DB: "1"
   LOG_LEVEL: INFO
-
-envFrom:
-  - secretRef:
-      name: site-env
 
 ports:
   - name: http
@@ -59,19 +59,19 @@ resources:
     cpu: 500m
     memory: 384Mi
 
-migrate:
-  enabled: true
-  command:
-    - "python"
-    - "manage.py"
-    - "migrate"
-    - "--noinput"
-  resources:
-    requests:
-      cpu: 50m
-      memory: 128Mi
-    limits:
-      memory: 384Mi
+jobs:
+  migrate:
+    command:
+      - "python"
+      - "manage.py"
+      - "migrate"
+      - "--noinput"
+    resources:
+      requests:
+        cpu: 50m
+        memory: 128Mi
+      limits:
+        memory: 384Mi
 
 networkPolicy:
   enabled: true
