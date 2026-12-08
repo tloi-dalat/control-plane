@@ -1,3 +1,4 @@
+environment: development
 image:
   repository: ghcr.io/tloi-dalat/online-judge-site
   tag: main-139c049
@@ -42,13 +43,6 @@ env:
   VNOJ_POLYGON_API_KEY: ${VNOJ_POLYGON_API_KEY}
   VNOJ_POLYGON_API_SECRET: ${VNOJ_POLYGON_API_SECRET}
   LOG_LEVEL: INFO
-
-infisical:
-  environment: development
-  project: control-plane
-  auth:
-    name: tloi
-    namespace: infisical
 
 podSecurityContext:
   runAsUser: 1001

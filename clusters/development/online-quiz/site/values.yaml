@@ -1,3 +1,4 @@
+environment: development
 url: https://oq.tloi.shop
 image:
   repository: ghcr.io/tloi-dalat/online-quiz-site
@@ -22,13 +23,6 @@ env:
   REDIS_PASSWORD: ${online-quiz.redis.REDIS_PASSWORD}
   REDIS_CACHE_DB: "1"
   LOG_LEVEL: INFO
-
-infisical:
-  environment: development
-  project: control-plane
-  auth:
-    name: tloi
-    namespace: infisical
 
 ports:
   - name: http

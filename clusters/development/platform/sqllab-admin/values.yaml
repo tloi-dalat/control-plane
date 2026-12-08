@@ -1,3 +1,4 @@
+environment: development
 image:
   repository: dbgate/dbgate
   tag: 7.3.4
@@ -18,12 +19,6 @@ env:
   PORT_postgres: "5432"
   USER_postgres: sqllab_write
   PASSWORD_postgres: ${PASSWORD_POSTGRES}
-infisical:
-  environment: development
-  project: control-plane
-  auth:
-    name: tloi
-    namespace: infisical
 ports:
   - name: http
     containerPort: 3000

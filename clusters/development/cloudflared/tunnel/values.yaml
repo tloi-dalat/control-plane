@@ -1,3 +1,4 @@
+environment: development
 image:
   repository: cloudflare/cloudflared
   tag: 2026.9.3
@@ -11,12 +12,7 @@ args:
 env:
   TUNNEL_TOKEN: ${TUNNEL_TOKEN}
 infisical:
-  environment: development
   path: /cloudflared
-  project: control-plane
-  auth:
-    name: tloi
-    namespace: infisical
 ports:
   - name: metrics
     containerPort: 2000

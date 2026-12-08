@@ -1,3 +1,4 @@
+environment: development
 image:
   repository: redis
   tag: 7.4.11-alpine
@@ -17,12 +18,6 @@ args:
   - "volatile-lru"
 env:
   REDIS_PASSWORD: ${REDIS_PASSWORD}
-infisical:
-  environment: development
-  project: control-plane
-  auth:
-    name: tloi
-    namespace: infisical
 ports:
   - name: redis
     containerPort: 6379

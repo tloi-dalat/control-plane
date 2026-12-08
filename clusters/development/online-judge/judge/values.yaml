@@ -1,3 +1,4 @@
+environment: development
 kind: StatefulSet
 replicaCount: 2
 image:
@@ -16,12 +17,6 @@ env:
         fieldPath: "metadata.labels['apps.kubernetes.io/pod-index']"
   DMOJ_JUDGE_KEY: ${DMOJ_JUDGE_KEY}
   DMOJ_JUDGE_NAME: judge-$(DMOJ_JUDGE_INDEX)
-infisical:
-  environment: development
-  project: control-plane
-  auth:
-    name: tloi
-    namespace: infisical
 securityContext:
   allowPrivilegeEscalation: false
   capabilities:

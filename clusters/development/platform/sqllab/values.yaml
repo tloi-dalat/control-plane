@@ -1,3 +1,4 @@
+environment: development
 image:
   repository: dbgate/dbgate
   tag: 7.3.4
@@ -20,12 +21,6 @@ env:
   USER_postgres: sqllab_read
   PASSWORD_postgres: ${PASSWORD_POSTGRES}
   READONLY_postgres: "1"
-infisical:
-  environment: development
-  project: control-plane
-  auth:
-    name: tloi
-    namespace: infisical
 ports:
   - name: http
     containerPort: 3000
