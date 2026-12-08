@@ -7,7 +7,6 @@ env:
   SITE_FULL_URL: https://oj.tloi.vn
   SITE_NAME: TLOJ
   SECRET_KEY: ${SECRET_KEY}
-  FERNET_KEYS: ${FERNET_KEYS}
   DEBUG: "false"
   REGISTRATION_OPEN: "true"
   OAUTH_ONLY: "true"
