@@ -1,6 +1,6 @@
 environment: production
 kind: StatefulSet
-replicaCount: 10
+replicaCount: 5
 image:
   repository: ghcr.io/tloi-dalat/online-judge-judge
   tag: 0.3.0
