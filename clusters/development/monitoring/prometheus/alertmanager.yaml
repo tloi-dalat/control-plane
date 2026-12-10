@@ -18,7 +18,10 @@ spec:
           - name: alertname
             value: Watchdog
             matchType: "="
-        repeatInterval: 24h
+        groupInterval: 1m
+        repeatInterval: 1h
+        activeTimeIntervals:
+          - daily-0300-ict
       - receiver: discord-report
         matchers:
           - name: severity
@@ -30,6 +33,12 @@ spec:
           - name: severity
             value: "info|none"
             matchType: "=~"
+  muteTimeIntervals:
+    - name: daily-0300-ict
+      timeIntervals:
+        - times:
+            - startTime: "20:00"
+              endTime: "20:05"
   inhibitRules:
     - sourceMatch:
         - name: severity
