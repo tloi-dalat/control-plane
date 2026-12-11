@@ -1,7 +1,7 @@
 environment: production
 image:
   repository: ghcr.io/tloi-dalat/online-judge-site
-  tag: 0.10.0
+  tag: 0.11.0
 
 env:
   SITE_FULL_URL: https://oj.tloi.vn
