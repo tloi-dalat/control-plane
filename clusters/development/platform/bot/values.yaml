@@ -1,0 +1,92 @@
+environment: development
+image:
+  repository: ghcr.io/tloi-dalat/platform-bot
+  tag: main-795967b
+replicaCount: 1
+strategy:
+  type: Recreate
+env:
+  DISCORD_TOKEN: ${DISCORD_TOKEN}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+  ANTHROPIC_MODEL: claude-haiku-5-5
+  FEATURES: oncall,health
+  ONCALL_CHANNEL_IDS: ${ONCALL_CHANNEL_IDS}
+  ONCALL_ROLE_IDS: ${ONCALL_ROLE_IDS}
+  ONCALL_USER_IDS: ${ONCALL_USER_IDS}
+  ONCALL_NAMESPACES: cloudflared,database,kube-system,landing-page,monitoring,online-judge,online-quiz,platform
+  ONCALL_MAX_TOOL_CALLS: "15"
+  PROMETHEUS_URL: http://prometheus.monitoring.svc.cluster.local:9090
+  ALERTMANAGER_URL: http://alertmanager.monitoring.svc.cluster.local:9093
+  ARGOCD_NAMESPACE: argocd
+  HEALTH_PORT: "8080"
+  GITHUB_APP_ID: ${GITHUB_APP_ID}
+  GITHUB_APP_PRIVATE_KEY: ${GITHUB_APP_PRIVATE_KEY}
+  GITHUB_OWNER: tloi-dalat
+  REPOS_DIR: /data/repos
+  PERMISSIONS_FILE: /config/permissions.yaml
+  DATABASE_HOST: postgres-primary.database.svc.cluster.local
+  DATABASE_PORT: "5432"
+  DATABASE_NAME: bot
+  DATABASE_USER: bot
+  DATABASE_PASSWORD: ${database.postgres.BOT_PASSWORD}
+ports:
+  - name: health
+    containerPort: 8080
+service:
+  enabled: false
+probes:
+  readiness:
+    httpGet:
+      path: /healthz
+      port: health
+    periodSeconds: 15
+  liveness:
+    httpGet:
+      path: /healthz
+      port: health
+    initialDelaySeconds: 60
+    periodSeconds: 30
+    failureThreshold: 10
+automountServiceAccountToken: true
+podSecurityContext:
+  runAsUser: 1000
+  runAsGroup: 1000
+  runAsNonRoot: true
+  seccompProfile:
+    type: RuntimeDefault
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+resources:
+  requests:
+    cpu: 20m
+    memory: 128Mi
+  limits:
+    cpu: "1"
+    memory: 1Gi
+volumes:
+  - name: tmp
+    emptyDir:
+      sizeLimit: 256Mi
+  - name: data
+    emptyDir:
+      sizeLimit: 3Gi
+  - name: permissions
+    configMap:
+      name: bot-permissions
+volumeMounts:
+  - name: tmp
+    mountPath: /tmp
+  - name: data
+    mountPath: /data
+  - name: permissions
+    mountPath: /config
+    readOnly: true
+networkPolicy:
+  enabled: true
+  policyTypes:
+    - Ingress
+  ingress: []
