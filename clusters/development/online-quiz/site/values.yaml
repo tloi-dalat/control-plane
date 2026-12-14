@@ -2,7 +2,7 @@ environment: development
 url: https://oq.tloi.shop
 image:
   repository: ghcr.io/tloi-dalat/online-quiz-site
-  tag: main-94d240f
+  tag: main-23d9753
 replicaCount: 1
 strategy:
   type: RollingUpdate
