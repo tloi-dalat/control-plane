@@ -1,48 +1,67 @@
-allow:
-  - kubectl get *
-  - kubectl describe *
-  - kubectl logs *
-  - kubectl top *
-  - kubectl events *
-  - kubectl explain *
-  - kubectl api-resources *
-  - kubectl api-versions
-  - kubectl version *
-  - kubectl rollout status *
-  - kubectl rollout history *
-  - kubectl auth can-i *
-  - dig *
-  - nslookup *
-  - grep *
-  - head *
-  - tail *
-  - wc *
-  - sort *
-  - uniq *
-  - cut *
-  - jq *
-  - date *
-deny:
-  - kubectl* get *secret*
-  - kubectl* edit *secret*
-  - kubectl* create *secret*
-  - kubectl* apply *secret*
-  - kubectl* patch *secret*
-  - kubectl* replace *secret*
-  - kubectl* label *secret*
-  - kubectl* annotate *secret*
-  - kubectl* delete *secret*
-  - kubectl delete namespace*
-  - kubectl delete ns *
-  - kubectl delete pv *
-  - kubectl delete persistentvolume*
-  - kubectl delete crd*
-  - kubectl delete customresourcedefinition*
-  - kubectl delete node*
-  - kubectl drain *
-  - env
-  - env *
-  - printenv*
-  - set
-  - "* /proc/*"
-  - "*serviceaccount*token*"
+command:
+  allow:
+    - kubectl get *
+    - kubectl describe *
+    - kubectl logs *
+    - kubectl top *
+    - kubectl events *
+    - kubectl explain *
+    - kubectl api-resources *
+    - kubectl api-versions
+    - kubectl version *
+    - kubectl rollout status *
+    - kubectl rollout history *
+    - kubectl auth can-i *
+    - dig *
+    - nslookup *
+    - grep *
+    - head *
+    - tail *
+    - wc *
+    - sort *
+    - uniq *
+    - cut *
+    - jq *
+    - date *
+  deny:
+    - kubectl* get *secret*
+    - kubectl* edit *secret*
+    - kubectl* create *secret*
+    - kubectl* apply *secret*
+    - kubectl* patch *secret*
+    - kubectl* replace *secret*
+    - kubectl* label *secret*
+    - kubectl* annotate *secret*
+    - kubectl* delete *secret*
+    - kubectl delete namespace*
+    - kubectl delete ns *
+    - kubectl delete pv *
+    - kubectl delete persistentvolume*
+    - kubectl delete crd*
+    - kubectl delete customresourcedefinition*
+    - kubectl delete node*
+    - kubectl drain *
+    - env
+    - env *
+    - printenv*
+    - set
+    - "* /proc/*"
+    - "*serviceaccount*token*"
+web:
+  allow:
+    - kubernetes.io
+    - docs.k3s.io
+    - argo-cd.readthedocs.io
+    - prometheus.io
+    - cloudnative-pg.io
+    - mariadb.com
+    - github.com
+    - docs.github.com
+    - githubstatus.com
+    - discordstatus.com
+    - status.claude.com
+    - cloudflarestatus.com
+    - docs.python.org
+    - docs.djangoproject.com
+    - pypi.org
+  deny: []
