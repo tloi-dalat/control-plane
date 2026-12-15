@@ -11,6 +11,7 @@ args:
   - "run"
 env:
   TUNNEL_TOKEN: ${TUNNEL_TOKEN}
+  TUNNEL_TRANSPORT_PROTOCOL: http2
 infisical:
   path: /cloudflared
 ports:
