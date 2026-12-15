@@ -47,7 +47,7 @@ spec:
             summary: "The node's CPU is {{ $value | humanizePercentage }} busy"
             description: "Everything shares this CPU, judges included. Time to lower limits or add CPU."
         - alert: NodeMemoryHigh
-          expr: 1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes > 0.85
+          expr: 1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes > 0.9
           for: 15m
           labels:
             severity: warning
