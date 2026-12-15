@@ -1,7 +1,7 @@
 environment: development
 image:
   repository: ghcr.io/tloi-dalat/platform-bot
-  tag: main-7656a11
+  tag: main-b4a6ca4
 replicaCount: 1
 strategy:
   type: Recreate
