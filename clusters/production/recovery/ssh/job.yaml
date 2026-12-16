@@ -1,0 +1,46 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ssh
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      hostPID: true
+      restartPolicy: Never
+      containers:
+        - name: fix
+          image: busybox:1.37
+          securityContext:
+            privileged: true
+          command:
+            - nsenter
+            - -t
+            - "1"
+            - -m
+            - -u
+            - -i
+            - -n
+            - -p
+            - --
+            - /bin/bash
+            - -c
+            - |
+              set -x
+              id tloi
+              ls -ld /home/tloi /home/tloi/.ssh /home/tloi/.ssh/authorized_keys
+              grep -rhiE '^\s*(AllowUsers|AllowGroups|DenyUsers|PermitRootLogin|PasswordAuthentication)' /etc/ssh/sshd_config /etc/ssh/sshd_config.d/
+              journalctl -u ssh --since "-12h" --no-pager | grep -i tloi | tail -n 20
+              wc -l /root/.ssh/authorized_keys
+              usermod -aG sudo tloi
+              install -d -m 700 -o tloi -g tloi /home/tloi/.ssh
+              cp /root/.ssh/authorized_keys /home/tloi/.ssh/authorized_keys
+              chown tloi:tloi /home/tloi /home/tloi/.ssh/authorized_keys
+              chmod 755 /home/tloi
+              chmod 600 /home/tloi/.ssh/authorized_keys
+              printf 'tloi ALL=(ALL) NOPASSWD:ALL\n' > /etc/sudoers.d/90-tloi
+              chmod 440 /etc/sudoers.d/90-tloi
+              visudo -cf /etc/sudoers.d/90-tloi
+              id tloi
+              ls -la /home/tloi/.ssh
+              sshd -T -C user=tloi,host=check,addr=127.0.0.1 | grep -E '^(permitrootlogin|passwordauthentication|authorizedkeysfile|allowusers|allowgroups) '
