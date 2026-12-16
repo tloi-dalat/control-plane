@@ -27,7 +27,7 @@ spec:
             - -c
             - |
               set -x
-              printf 'PermitRootLogin no\n' > /etc/ssh/sshd_config.d/00-hardening.conf
+              rm -f /etc/ssh/sshd_config.d/00-hardening.conf
               rm -f /etc/sudoers.d/90-tloi
               sshd -t
               systemctl restart ssh
