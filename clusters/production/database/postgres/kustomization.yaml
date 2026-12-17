@@ -10,3 +10,5 @@ resources:
   - app.yaml
   - url-shortener.yaml
   - newsletter.yaml
+  - atlas.yaml
+  - bot.yaml
