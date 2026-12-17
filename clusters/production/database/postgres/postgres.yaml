@@ -43,6 +43,22 @@ spec:
               name: postgres-secondary
           updateStrategy: patch
     roles:
+      - name: atlas
+        ensure: present
+        login: true
+        inherit: true
+        connectionLimit: 10
+        inRoles:
+          - bot
+        passwordSecret:
+          name: postgres-atlas
+      - name: bot
+        ensure: present
+        login: true
+        inherit: true
+        connectionLimit: 10
+        passwordSecret:
+          name: postgres-bot
       - name: newsletter
         ensure: present
         login: true
