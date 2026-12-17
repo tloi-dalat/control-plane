@@ -35,19 +35,3 @@ helmCharts:
     valuesFile: values.yaml
     additionalValuesFiles:
       - beat.yaml
-patches:
-  - target:
-      group: apps
-      kind: Deployment
-    patch: |-
-      apiVersion: apps/v1
-      kind: Deployment
-      metadata:
-        name: any
-      spec:
-        template:
-          spec:
-            hostAliases:
-              - ip: 10.42.0.1
-                hostnames:
-                  - mail.tloi.vn
