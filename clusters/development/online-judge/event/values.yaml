@@ -1,7 +1,7 @@
 environment: development
 image:
   repository: ghcr.io/tloi-dalat/online-judge-event
-  tag: main-cf3dce0
+  tag: main-30c7593
 replicaCount: 1
 strategy:
   type: Recreate
