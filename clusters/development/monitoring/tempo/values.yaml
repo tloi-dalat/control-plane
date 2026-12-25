@@ -1,0 +1,19 @@
+fullnameOverride: tempo
+
+tempo:
+  reportingEnabled: false
+  retention: 168h
+  resources:
+    requests:
+      cpu: 20m
+      memory: 128Mi
+    limits:
+      memory: 1Gi
+
+persistence:
+  enabled: true
+  storageClassName: local-static
+  size: 5Gi
+
+serviceMonitor:
+  enabled: true
