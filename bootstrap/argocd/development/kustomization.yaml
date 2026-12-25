@@ -32,3 +32,10 @@ patches:
       data:
         policy.csv: |
           g, tloi-dalat:sre, role:admin
+  - patch: |-
+      apiVersion: v1
+      kind: ConfigMap
+      metadata:
+        name: argocd-cmd-params-cm
+      data:
+        server.insecure: "true"
