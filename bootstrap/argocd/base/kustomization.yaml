@@ -13,6 +13,20 @@ patches:
       data:
         kustomize.buildOptions: --enable-helm
         users.anonymous.enabled: "true"
+        dex.config: |
+          connectors:
+            - type: github
+              id: github
+              name: GitHub
+              config:
+                clientID: $dex.github.clientID
+                clientSecret: $dex.github.clientSecret
+                teamNameField: slug
+                orgs:
+                  - name: tloi-dalat
+                    teams:
+                      - sre
+                      - swe
   - patch: |-
       apiVersion: v1
       kind: ConfigMap
@@ -20,6 +34,15 @@ patches:
         name: argocd-rbac-cm
       data:
         policy.default: role:readonly
+        policy.csv: |
+          g, tloi-dalat:sre, role:admin
+  - patch: |-
+      apiVersion: v1
+      kind: ConfigMap
+      metadata:
+        name: argocd-cmd-params-cm
+      data:
+        server.insecure: "true"
   - patch: |-
       apiVersion: v1
       kind: Secret
