@@ -20,3 +20,9 @@ patches:
         name: argocd-rbac-cm
       data:
         policy.default: role:readonly
+  - patch: |-
+      apiVersion: v1
+      kind: Secret
+      metadata:
+        name: argocd-secret
+      $patch: delete
