@@ -48,6 +48,38 @@ grafana:
       initDatasources: true
       watchMethod: LIST
       skipReload: true
+  additionalDataSources:
+    - name: Loki
+      uid: loki
+      type: loki
+      url: http://loki:3100
+      access: proxy
+      jsonData:
+        derivedFields:
+          - name: trace_id
+            matcherType: label
+            matcherRegex: trace_id
+            datasourceUid: tempo
+            url: $${__value.raw}
+            urlDisplayLabel: View trace
+    - name: Tempo
+      uid: tempo
+      type: tempo
+      url: http://tempo:3200
+      access: proxy
+      jsonData:
+        tracesToLogsV2:
+          datasourceUid: loki
+          spanStartTimeShift: -5m
+          spanEndTimeShift: 5m
+          filterByTraceID: true
+          tags:
+            - key: service.name
+              value: service_name
+            - key: k8s.namespace.name
+              value: namespace
+        lokiSearch:
+          datasourceUid: loki
   networkPolicy:
     enabled: true
     allowExternal: false
