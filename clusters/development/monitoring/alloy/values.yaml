@@ -143,5 +143,9 @@ alloy:
         }
       }
 
+configReloader:
+  image:
+    tag: v0.96.0
+
 serviceMonitor:
   enabled: true
