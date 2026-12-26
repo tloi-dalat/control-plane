@@ -9,7 +9,7 @@ command:
   - "dmoj_celery"
   - "beat"
   - "-l"
-  - "info"
+  - "$(LOG_LEVEL)"
   - "-s"
   - "/beat/celerybeat-schedule"
 resources:
