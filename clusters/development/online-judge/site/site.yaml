@@ -40,6 +40,9 @@ resources:
     cpu: "1"
     memory: 768Mi
 
+tracing:
+  enabled: true
+
 jobs:
   migrate:
     command:
