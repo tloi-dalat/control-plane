@@ -6,8 +6,6 @@ command:
   - "-A"
   - "dmoj_celery"
   - "worker"
-  - "-l"
-  - "info"
   - "--concurrency"
   - "1"
 probes:

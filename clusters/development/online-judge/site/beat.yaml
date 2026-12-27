@@ -8,8 +8,6 @@ command:
   - "-A"
   - "dmoj_celery"
   - "beat"
-  - "-l"
-  - "info"
   - "-s"
   - "/beat/celerybeat-schedule"
 resources:
