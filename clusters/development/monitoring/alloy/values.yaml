@@ -57,26 +57,22 @@ alloy:
         }
         rule {
           source_labels = ["__meta_kubernetes_pod_controller_name"]
-          target_label  = "app"
+          target_label  = "service_name"
         }
         rule {
           source_labels = ["__meta_kubernetes_pod_controller_kind", "__meta_kubernetes_pod_controller_name"]
           separator     = ";"
           regex         = "ReplicaSet;(.+)-[a-z0-9]{6,10}"
-          target_label  = "app"
+          target_label  = "service_name"
         }
         rule {
           source_labels = ["__meta_kubernetes_pod_label_app_kubernetes_io_instance"]
           regex         = "(.+)"
-          target_label  = "app"
+          target_label  = "service_name"
         }
         rule {
           source_labels = ["__meta_kubernetes_pod_label_app_kubernetes_io_name"]
           regex         = "(.+)"
-          target_label  = "app"
-        }
-        rule {
-          source_labels = ["app"]
           target_label  = "service_name"
         }
         rule {
@@ -104,17 +100,44 @@ alloy:
         stage.drop {
           expression = "\"GET /(healthz|metrics)[ ?/]|kube-probe/"
         }
-        stage.json {
-          expressions = {
-            trace_id = "",
-          }
+        forward_to = [otelcol.receiver.loki.pods.receiver]
+      }
+
+      otelcol.receiver.loki "pods" {
+        labels_as_resource_attributes = true
+        output {
+          logs = [otelcol.processor.transform.json_fields.input]
         }
-        stage.structured_metadata {
-          values = {
-            trace_id = "",
-          }
+      }
+
+      otelcol.processor.transform "json_fields" {
+        error_mode = "silent"
+        log_statements {
+          context = "resource"
+          statements = [
+            `set(resource.attributes["service.name"], resource.attributes["service_name"]) where resource.attributes["service_name"] != nil`,
+            `delete_key(resource.attributes, "service_name")`,
+          ]
         }
-        forward_to = [loki.write.default.receiver]
+        log_statements {
+          context = "log"
+          statements = [
+            `merge_maps(log.cache, ParseJSON(log.body), "upsert") where IsMatch(log.body, "^\\s*\\{")`,
+            `merge_maps(log.attributes, log.cache, "upsert") where log.cache["message"] != nil`,
+            `set(log.body, log.cache["message"]) where log.cache["message"] != nil`,
+            `delete_matching_keys(log.attributes, "^(message|time)$")`,
+            `set(log.observed_time_unix_nano, 0)`,
+          ]
+        }
+        output {
+          logs = [otelcol.processor.batch.default.input]
+        }
+      }
+
+      otelcol.exporter.otlphttp "loki" {
+        client {
+          endpoint = "http://loki:3100/otlp"
+        }
       }
 
       loki.source.kubernetes_events "events" {
@@ -143,6 +166,7 @@ alloy:
 
       otelcol.processor.batch "default" {
         output {
+          logs   = [otelcol.exporter.otlphttp.loki.input]
           traces = [otelcol.exporter.otlp.tempo.input]
         }
       }
